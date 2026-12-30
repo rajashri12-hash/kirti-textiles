@@ -1,0 +1,127 @@
+1. Bath Towels
+
+A. Polo Bath Towels
+ID	Product Name	GSM	Size
+BT001	Polo Bath Towel	425	30 × 60
+BT002	Polo Bath Towel	400	Not confirmed
+
+B. Saffron Premium – Plain Dyed
+ID	Product Name	GSM	Size
+BT003	Saffron Premium Plain Dyed	500	30 × 60
+
+C. Saffron – Different Border
+ID	Product Name	GSM	Size
+BT004	Saffron Different Border	600	30 × 60
+BT005	Saffron Different Border	500	36 × 72
+BT006	Saffron Different Border	600	36 × 72
+BT007	Saffron Different Border	650	36 × 72
+BT008	Saffron Different Border	700	36 × 72
+
+D. Saffron – Flower Border
+ID	Product Name	GSM	Size
+BT009	Saffron Flower Border	425	30 × 60
+
+E. Easy Dry – One Side Inside
+ID	Product Name	GSM	Size
+BT010	Easy Dry One Side Inside	425	30 × 60
+BT011	Easy Dry One Side Inside	500	30 × 60
+BT012	Easy Dry One Side Inside	550	36 × 72
+
+
+2. Hand Towels
+
+A. Saffron Premium – Plain Dyed
+ID	Product Name	GSM	Size
+HT001	Saffron Premium Plain Dyed	70	14 × 21
+HT002	Saffron Premium Plain Dyed	100	16 × 24
+HT003	Saffron Premium Plain Dyed	Not specified	18 × 27
+HT004	Saffron Premium Plain Dyed	Not specified	10 × 10
+
+B. Marble Dulex – Flower Pattern
+ID	Product Name	GSM	Size
+HT005	Marble Dulex	60	14 × 21
+HT006	Marble Dulex	80	16 × 24
+HT007	Marble Dulex	100	18 × 27
+
+3. Jacquard Towels
+
+A. Dollar Towels
+ID	Product Name	GSM	Size
+JT001	Dollar Towel	425	30 × 60
+
+B. Embroidery Towels
+ID	Product Name	GSM	Size
+JT002	Embroidery Towel	425	30 × 60
+
+C. Polo Towels
+ID	Product Name	GSM	Size
+JT003	Polo Jacquard Towel	425	30 × 60
+
+D. Marble Dulex – Flower Pattern
+ID	Product Name	GSM	Size
+JT004	Marble Dulex	225	30 × 60
+JT005	Marble Dulex	500	30 × 60
+
+E. Humtum – 50-50 Towels
+ID	Product Name	GSM	Size
+JT006	Humtum 50-50 Towel	425	30 × 60
+JT007	Humtum 50-50 Towel	450	30 × 60
+
+4. Bath Mats
+
+ID	Product Name	Colour	GSM	Size
+BM001	Bath Mat	White	200	18 × 27
+
+5. White Towels
+
+A. Smaller Sizes
+ID	Product Name	GSM	Size
+WT001	White Towel	30	12 × 12
+WT002	White Towel	70	14 × 21
+WT003	White Towel	50	12 × 18
+WT004	White Towel	100	16 × 24
+WT005	White Towel	200	20 × 40
+WT006	White Towel	350	24 × 48
+
+B. Larger Sizes – First Set
+ID	Product Name	GSM	Size
+WT007	White Towel	400	To confirm
+WT008	White Towel	425	To confirm
+WT009	White Towel	450	To confirm
+WT010	White Towel	550	To confirm
+WT011	White Towel	600	To confirm
+
+C. Larger Sizes – Second Set
+ID	Product Name	GSM	Size
+WT012	White Towel	550	36 × 72
+WT013	White Towel	600	36 × 72
+WT014	White Towel	615	36 × 72
+WT015	White Towel	700	36 × 72
+
+6. Handloom Towels
+
+A. Lining Stripes 
+ID	Product Name	GSM	       Size
+HL001   Lining Stripes  Not specified   35 × 70
+HL002	Lining Stripes	Not specified	30 × 16
+
+B. Checks
+ID	Product Name	GSM	       Size
+HL003   Checks	      Not specified	35 × 70
+HL004	Checks	      Not specified	30 × 16
+
+C.Plain
+ID	Product Name	GSM	       Size
+HL005	Plain	     Not specified	35 × 70
+HL006	Plain	     Not specified	30 × 16
+
+7. 100% Cotton Towels
+
+ID	Category	        Size
+CT001	100% Cotton Towels	30 × 60
+CT002	100% Cotton Towels	36 × 70
+CT003	100% Cotton Towels	36 × 72
+CT004	100% Cotton Towels	14 × 21
+CT005	100% Cotton Towels	16 × 24
+CT006	100% Cotton Towels	18 × 27
+CT007	100% Cotton Towels	10 × 10

@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ink: #161e29;
+  --color-muted: #5b6470;
+  --color-brand: #1e3a5c;
+  --color-brand-dark: #132840;
+  --color-brand-soft: #e8eef5;
+  --color-accent: #a9824a;
+  --color-accent-soft: #f4ecdf;
+  --color-cream: #faf8f4;
+  --color-line: #e7e2d9;
+  --color-whatsapp: #1f9d55;
+  --color-whatsapp-dark: #18834a;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-brand-dark);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-outline {
+  @apply btn border border-brand/30 bg-white text-brand hover:border-brand hover:bg-brand-soft;
+}
+/* Buttons for use on dark image overlays. */
+@utility btn-light {
+  @apply btn bg-white text-brand-dark hover:bg-accent-soft;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/40 text-white backdrop-blur-sm hover:border-white hover:bg-white/10;
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:bg-whatsapp-dark;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility input {
+  @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/15 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-accent uppercase;
+}
+@utility section-title {
+  @apply mt-3 font-serif text-3xl leading-tight font-semibold text-ink sm:text-4xl;
+}
+
+/* ── Home page ─────────────────────────────────────────────────────
+   One family, Anek Latin: its width axis separates headings from text. */
+@theme {
+  --color-starch: #f2f4f6;
+  --color-indigo: #14213d;
+  --color-slate: #566076;
+  --color-rule: #dde2e8;
+}
+
+.home {
+  font-family: var(--font-anek), var(--font-inter), sans-serif;
+  font-size: 1.0625rem;
+  color: var(--color-indigo);
+}
+.home-heading {
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.05;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.home-btn:focus-visible,
+.home-row:focus-visible {
+  outline: 2px solid var(--home-focus, var(--color-indigo));
+  outline-offset: 3px;
+}
+.home-btn-solid {
+  background: var(--color-indigo);
+  color: #fff;
+}
+.home-btn-solid:hover {
+  background: #0c1730;
+}
+.home-btn-line {
+  border: 1px solid var(--color-rule);
+  background: #fff;
+  color: var(--color-indigo);
+}
+.home-btn-line:hover {
+  border-color: var(--color-indigo);
 }

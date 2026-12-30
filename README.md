@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kirti Textiles
 
-## Getting Started
+Website and admin panel for Kirti Textiles: towels and hospital bedsheets for wholesale and institutional buyers.
 
-First, run the development server:
+- **Customer site:** home, Towels, Hospital Bedsheets, All Products (search and filters for category, size, weight, GSM, material, colour and availability), product detail pages with an Additional Information table, WhatsApp enquiry, and a custom-requirement form with file upload.
+- **Admin panel (`/admin`):** add, edit, delete and activate/deactivate products, upload and reorder images, manage stock status, view and manage enquiries, and change the WhatsApp number.
+
+Built with Next.js 16, TypeScript, Tailwind CSS 4 and Firebase (Firestore, Storage, Authentication).
+
+## One-time Firebase setup
+
+Do these in the [Firebase Console](https://console.firebase.google.com/project/kirti-textiles) for project `kirti-textiles`.
+
+1. **Authentication:** Build → Authentication → Sign-in method → enable **Email/Password**.
+2. **Firestore:** Build → Firestore Database → Create database (production mode, region `asia-south1` (Mumbai)).
+3. **Storage:** Build → Storage → Get started. New Storage buckets need the Blaze (pay-as-you-go) plan. A small site like this normally stays within the free allowance.
+4. **Security rules:** deploy the rules in this repo:
+
+   ```bash
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules,storage
+   ```
+
+   You can also paste `firestore.rules` and `storage.rules` into the Rules tab of Firestore and Storage.
+
+## Creating an admin
+
+An admin is any signed-in user whose UID has a document in the `admins` collection. The rules stop anyone from making themselves an admin through the website.
+
+1. Authentication → Users → **Add user** (email + password). Copy the user's **UID**.
+2. Firestore → Start collection `admins` → Document ID = that UID. Add any field, for example `email` (string) = the user's email.
+3. Sign in at `/admin/login`.
+
+To remove an admin, delete their document from `admins` (and optionally the user from Authentication).
+
+## Configuration
+
+Defaults live in `src/lib/firebase.ts` and `src/lib/settings.ts`. Any of them can be overridden in `.env.local`:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_FIREBASE_*` | Firebase web config (`API_KEY`, `AUTH_DOMAIN`, `PROJECT_ID`, `STORAGE_BUCKET`, `MESSAGING_SENDER_ID`, `APP_ID`) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Fallback WhatsApp number, digits with country code (e.g. `919890333708`) |
+| `NEXT_PUBLIC_USE_FIREBASE_EMULATORS` | `true` to use the local Firebase emulators |
+
+The WhatsApp number can also be changed at any time from **Admin → Settings**. The value set there wins over the fallback.
+
+The Firebase web config is public by design. Access is controlled by `firestore.rules` and `storage.rules`. Never commit service-account keys.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000, uses the live Firebase project
+npm run build        # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Local emulators
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To develop without touching live data (needs Java):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx firebase-tools emulators:start --project kirti-textiles
+# in another terminal
+NEXT_PUBLIC_USE_FIREBASE_EMULATORS=true npm run dev
+```
 
-## Learn More
+The emulator UI at http://localhost:4000 lets you create users and the `admins` document.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to any Next.js host, for example [Vercel](https://vercel.com/new): import the repo and deploy. No environment variables are required. In Firebase → Authentication → Settings → Authorized domains, add your site's domain so the admin login works there.
